@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { useEffect, useRef, useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 
 export default function ScrollCanvasBackground() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -13,8 +13,8 @@ export default function ScrollCanvasBackground() {
 
   // Pad frame numbers: e.g. 18 -> "018", 100 -> "100"
   const pad = (num: number, size: number) => {
-    let s = num + "";
-    while (s.length < size) s = "0" + s;
+    let s = num + '';
+    while (s.length < size) s = '0' + s;
     return s;
   };
 
@@ -27,7 +27,7 @@ export default function ScrollCanvasBackground() {
       for (let i = 0; i < TOTAL_FRAMES; i++) {
         const img = new Image();
         const frameNum = START_FRAME + i;
-        img.src = `/frames/ezgif-frame-${pad(frameNum, 3)}.jpg`;
+        img.src = `${import.meta.env.BASE_URL}frames/ezgif-frame-${pad(frameNum, 3)}.jpg`;
 
         img.onload = () => {
           loadedCount++;
@@ -58,12 +58,12 @@ export default function ScrollCanvasBackground() {
   // Lock scroll during preloading to hide scrollbars and prevent background scroll
   useEffect(() => {
     if (!isLoaded) {
-      document.body.style.overflow = "hidden";
+      document.body.style.overflow = 'hidden';
     } else {
-      document.body.style.overflow = "";
+      document.body.style.overflow = '';
     }
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = '';
     };
   }, [isLoaded]);
 
@@ -71,7 +71,7 @@ export default function ScrollCanvasBackground() {
     if (!isLoaded || !canvasRef.current) return;
 
     const canvas = canvasRef.current;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
     let targetScrollY = 0;
@@ -121,10 +121,7 @@ export default function ScrollCanvasBackground() {
       if (maxScroll <= 0) return 0;
 
       const scrollFraction = Math.min(1, Math.max(0, scrollYValue / maxScroll));
-      return Math.min(
-        TOTAL_FRAMES - 1,
-        Math.floor(scrollFraction * TOTAL_FRAMES),
-      );
+      return Math.min(TOTAL_FRAMES - 1, Math.floor(scrollFraction * TOTAL_FRAMES));
     };
 
     const handleScroll = () => {
@@ -151,16 +148,16 @@ export default function ScrollCanvasBackground() {
     };
 
     // Listeners
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", resizeCanvas);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', resizeCanvas);
 
     // Initial draw and loop kick-off
     resizeCanvas();
     render();
 
     return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", resizeCanvas);
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', resizeCanvas);
       cancelAnimationFrame(animationFrameId);
     };
   }, [isLoaded]);
@@ -173,8 +170,8 @@ export default function ScrollCanvasBackground() {
         className="fixed top-0 left-0 w-full h-full pointer-events-none -z-10"
         style={{
           opacity: isLoaded ? 1 : 0, // Full opacity for original brightness
-          transition: "opacity 1s ease-in-out",
-          backgroundColor: "#0a0a0c",
+          transition: 'opacity 1s ease-in-out',
+          backgroundColor: '#0a0a0c',
         }}
       />
 
