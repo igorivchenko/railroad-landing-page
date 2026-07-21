@@ -11,6 +11,7 @@ export default function ConsultationForm() {
     bookingPhone,
     setBookingPhone,
     bookingStatus,
+    errorMessage,
     handleBookingSubmit,
   } = useConsultationForm();
 
@@ -20,7 +21,7 @@ export default function ConsultationForm() {
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, margin: '-100px' }}
       transition={{ duration: 0.8 }}
-      className="bg-white/2 border border-white/10 hover:border-white/20 rounded-[28px] p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 relative overflow-hidden w-full lg:max-w-[420px] mx-auto lg:mx-0"
+      className="bg-white/2 border border-white/10 hover:border-white/20 rounded-[28px] p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 relative overflow-hidden w-full lg:max-w-105 mx-auto lg:mx-0"
     >
       {/* Background premium light accent */}
       <div className="absolute -top-40 -left-40 w-80 h-80 bg-white/2 rounded-full blur-[100px] pointer-events-none" />
@@ -43,6 +44,11 @@ export default function ConsultationForm() {
           </motion.div>
         ) : (
           <form onSubmit={handleBookingSubmit} className="space-y-4 w-full">
+            {errorMessage && (
+              <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-sans">
+                {errorMessage}
+              </div>
+            )}
             <div>
               <label className="block text-xs uppercase tracking-wider text-white/50 mb-1.5 font-light">
                 Full Name
