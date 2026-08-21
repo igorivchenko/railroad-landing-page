@@ -13,3 +13,5 @@ General principles:
 - Named exports
 - Responsive first
 - Accessible markup
+- Prefer standard Tailwind CSS utility classes (e.g. `h-1.5` instead of `h-[6px]`) over arbitrary
+  values when standard tokens exist
